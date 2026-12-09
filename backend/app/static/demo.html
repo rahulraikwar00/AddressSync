@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AddressSync — Consent-Based Address Sync</title>
 
-    <style>
+    <!-- <style>
       :root {
         --bg: #f6f5f2;
         --surface: #ffffff;
@@ -644,6 +644,559 @@
       .hidden {
         display: none !important;
       }
+    </style> -->
+
+    <style>
+      /* ===== SUPER FAST, SUPER SIMPLE MOBILE CSS ===== */
+      /* Minimal, lightweight, no bloat */
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      body {
+        margin: 0;
+        padding: 12px 10px 30px;
+        background: #f6f5f2;
+        color: #1c1917;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      /* ===== LAYOUT — MOBILE FIRST ===== */
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .brand h1 {
+        font-size: 19px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+      }
+
+      .version {
+        font-size: 10px;
+        font-weight: 700;
+        color: #4f46e5;
+        background: #eef0fd;
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+
+      .subtitle {
+        font-size: 12px;
+        color: #79716b;
+        margin: 2px 0 0;
+      }
+
+      main {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        max-width: 100%;
+      }
+
+      /* ===== CARDS ===== */
+      .card {
+        background: #fff;
+        padding: 16px 14px;
+        border: 1px solid #e8e6e1;
+        border-radius: 12px;
+        box-shadow:
+          0 1px 2px rgba(28, 25, 23, 0.04),
+          0 10px 30px -18px rgba(28, 25, 23, 0.18);
+        width: 100%;
+      }
+
+      .card-title {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 0 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #e8e6e1;
+      }
+
+      h3 {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #79716b;
+        margin: 18px 0 8px;
+      }
+
+      /* ===== FORM ELEMENTS ===== */
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #79716b;
+        margin: 12px 0 4px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        height: 44px;
+        padding: 0 12px;
+        font-size: 15px;
+        border: 1px solid #d8d4cd;
+        border-radius: 8px;
+        background: #fff;
+        outline: none;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+      }
+
+      /* ===== BUTTONS ===== */
+      .btn {
+        height: 44px;
+        padding: 0 16px;
+        font-size: 14px;
+        font-weight: 600;
+        border: 1px solid #d8d4cd;
+        border-radius: 8px;
+        background: #fff;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        touch-action: manipulation;
+        user-select: none;
+        transition: none;
+      }
+
+      .btn:active {
+        transform: scale(0.97);
+      }
+
+      .btn.primary {
+        color: #fff;
+        background: #4f46e5;
+        border-color: #4f46e5;
+      }
+
+      .btn.ghost {
+        background: transparent;
+        border-color: transparent;
+      }
+
+      .btn.small {
+        height: 34px;
+        font-size: 13px;
+        padding: 0 12px;
+      }
+
+      .btn:disabled {
+        opacity: 0.4;
+        pointer-events: none;
+      }
+
+      /* ===== ROW ===== */
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .row > * {
+        flex: 1 1 auto;
+      }
+
+      .row > .btn {
+        flex: 0 0 auto;
+      }
+
+      /* ===== MESSAGES ===== */
+      .err {
+        color: #dc2626;
+        font-size: 13px;
+        margin-top: 6px;
+        min-height: 18px;
+      }
+
+      .ok {
+        color: #16a34a;
+        font-size: 13px;
+        margin-top: 6px;
+        min-height: 18px;
+      }
+
+      .hint {
+        font-size: 13px;
+        padding: 8px 12px;
+        background: #eef0fd;
+        border: 1px solid #dfe3fb;
+        border-radius: 8px;
+        color: #4338ca;
+        margin-top: 8px;
+        font-family: monospace;
+      }
+
+      /* ===== PROFILE ===== */
+      .profile {
+        padding: 12px 14px;
+        background: #faf9f7;
+        border: 1px solid #e8e6e1;
+        border-radius: 8px;
+        font-size: 14px;
+        margin-bottom: 10px;
+        word-break: break-word;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        font-size: 10px;
+        font-weight: 500;
+        color: #79716b;
+        background: #fff;
+        border: 1px solid #e8e6e1;
+        border-radius: 999px;
+        margin-left: 4px;
+      }
+
+      /* ===== CONSENT ITEMS ===== */
+      .consentItem {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 10px 12px;
+        background: #fff;
+        border: 1px solid #e8e6e1;
+        border-radius: 8px;
+        margin-bottom: 6px;
+      }
+
+      .consentItem.archived {
+        opacity: 0.5;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 10px;
+        font-size: 10px;
+        font-weight: 700;
+        color: #57534e;
+        background: #faf9f7;
+        border: 1px solid #e8e6e1;
+        border-radius: 999px;
+      }
+
+      .chip::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #a8a29e;
+        flex-shrink: 0;
+      }
+
+      .chip.pending::before {
+        background: #d97706;
+      }
+      .chip.delivered::before,
+      .chip.confirmed::before {
+        background: #16a34a;
+      }
+      .chip.failed::before,
+      .chip.rejected::before {
+        background: #dc2626;
+      }
+
+      /* ===== EMPTY STATE ===== */
+      .empty {
+        padding: 16px 12px;
+        color: #a8a29e;
+        border: 1px dashed #d8d4cd;
+        border-radius: 8px;
+        text-align: center;
+        font-size: 14px;
+        margin: 4px 0;
+      }
+
+      /* ===== LOG / ACTIVITY ===== */
+      .logbar {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      #logSearch {
+        height: 40px;
+        font-size: 15px;
+      }
+
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .pill {
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #79716b;
+        background: transparent;
+        border: 1px solid #d8d4cd;
+        border-radius: 999px;
+        cursor: pointer;
+        touch-action: manipulation;
+        user-select: none;
+      }
+
+      .pill.active {
+        color: #fff;
+        background: #1c1917;
+        border-color: #1c1917;
+      }
+
+      .feedwrap {
+        max-height: 380px;
+        overflow-y: auto;
+        border: 1px solid #e8e6e1;
+        border-radius: 8px;
+        background: #fff;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .logrow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 6px 10px;
+        padding: 10px 12px;
+        border-bottom: 1px solid #e8e6e1;
+        font-size: 13px;
+      }
+
+      .logrow:last-child {
+        border-bottom: 0;
+      }
+
+      .logdot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #a8a29e;
+        flex-shrink: 0;
+        margin-top: 4px;
+      }
+
+      .logdot.citizen {
+        background: #4f46e5;
+      }
+      .logdot.agency {
+        background: #1c1917;
+      }
+      .logdot.ok {
+        background: #16a34a;
+      }
+      .logdot.warn {
+        background: #d97706;
+      }
+      .logdot.bad {
+        background: #dc2626;
+      }
+
+      .logtime {
+        font-size: 10px;
+        font-family: monospace;
+        color: #a8a29e;
+        flex-shrink: 0;
+        min-width: 50px;
+      }
+
+      .logmsg {
+        flex: 1;
+        min-width: 100px;
+      }
+
+      /* ===== TABLES ===== */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+
+      th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        padding: 8px 10px;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #a8a29e;
+        background: #fff;
+        border-bottom: 1px solid #e8e6e1;
+        text-align: left;
+      }
+
+      td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #e8e6e1;
+        word-break: break-word;
+      }
+
+      /* ===== RESULT PRE ===== */
+      pre.result {
+        max-height: 180px;
+        overflow: auto;
+        padding: 12px;
+        margin-top: 10px;
+        font-size: 12px;
+        font-family: monospace;
+        color: #44403c;
+        background: #faf9f7;
+        border: 1px solid #e8e6e1;
+        border-radius: 8px;
+        white-space: pre-wrap;
+        word-break: break-all;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      /* ===== UTILITY ===== */
+      .hidden {
+        display: none !important;
+      }
+
+      .muted {
+        color: #79716b;
+      }
+
+      .mono {
+        font-family: monospace;
+        font-size: 11px;
+      }
+
+      /* ============================================================ */
+      /* ===== RESPONSIVE TWEAKS ===== */
+
+      /* small phones */
+      @media (max-width: 480px) {
+        body {
+          padding: 10px 6px 24px;
+        }
+
+        .card {
+          padding: 12px 10px;
+        }
+
+        .row {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .row > .btn {
+          flex: 1 1 auto;
+        }
+
+        .btn {
+          height: 48px;
+          font-size: 15px;
+        }
+
+        input,
+        select {
+          height: 48px;
+          font-size: 16px;
+        }
+
+        .brand h1 {
+          font-size: 17px;
+        }
+
+        .consentItem {
+          flex-direction: column;
+          align-items: stretch;
+        }
+      }
+
+      /* tablets and up */
+      @media (min-width: 600px) {
+        main {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .card:last-child {
+          grid-column: 1 / -1;
+        }
+      }
+
+      /* large screens */
+      @media (min-width: 1024px) {
+        main {
+          grid-template-columns: 1fr 1fr 1.2fr;
+        }
+
+        .card:last-child {
+          grid-column: auto;
+        }
+
+        body {
+          padding: 28px 20px 40px;
+        }
+
+        .card {
+          padding: 20px;
+        }
+      }
+
+      /* ===== TOUCH FRIENDLY ===== */
+      @media (hover: none) {
+        .btn:hover {
+          background: #fff;
+          border-color: #d8d4cd;
+        }
+
+        .btn.primary:hover {
+          background: #4f46e5;
+          border-color: #4f46e5;
+        }
+        .logoutBtn {
+          background-color: red;
+        }
+
+        .pill:hover {
+          background: transparent;
+          border-color: #d8d4cd;
+        }
+
+        .pill.active:hover {
+          background: #1c1917;
+          border-color: #1c1917;
+        }
+      }
     </style>
   </head>
 
@@ -666,9 +1219,7 @@
     <main>
       <!-- ================= CITIZEN ================= -->
       <section class="card">
-        <h2 class="card-title">
-          Citizen
-        </h2>
+        <h2 class="card-title">Citizen</h2>
 
         <!-- Login -->
         <div id="citizenLogin">
@@ -747,9 +1298,7 @@
 
       <!-- ================= AGENCY ================= -->
       <section class="card">
-        <h2 class="card-title">
-          Agency
-        </h2>
+        <h2 class="card-title">Agency</h2>
 
         <!-- Agency Login -->
         <div id="agencyLogin">
@@ -822,9 +1371,7 @@
 
       <!-- ================= LIVE ACTIVITY ================= -->
       <section class="card">
-        <h2 class="card-title">
-          Live activity
-        </h2>
+        <h2 class="card-title">Live activity</h2>
 
         <!-- Filters -->
         <div class="logbar">
